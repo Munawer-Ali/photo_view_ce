@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:photo_view/photo_view.dart';
+import 'package:photo_view_ce/photo_view.dart';
 
 void main() {
   const double initialScale = 1.0;

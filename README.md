@@ -1,24 +1,29 @@
-# Flutter Photo View 
+# photo_view_ce
 
-[![Tests status](https://img.shields.io/github/actions/workflow/status/bluefireteam/photo_view/ci.yml?branch=master)](https://github.com/bluefireteam/photo_view/actions) [![Pub](https://img.shields.io/pub/v/photo_view.svg?style=popout)](https://pub.dartlang.org/packages/photo_view) [![Chat](https://img.shields.io/discord/509714518008528896)](https://discord.gg/pxrBmy4)
+[![pub package](https://img.shields.io/pub/v/photo_view_ce.svg)](https://pub.dev/packages/photo_view_ce)
 
-A simple zoomable image/content widget for Flutter.
+A maintained fork of [photo_view](https://pub.dev/packages/photo_view) by Renan C. Araújo and the Blue Fire team. A zoomable image/content widget for Flutter: pinch, rotate and drag images or any widget, plus a swipeable gallery. The original has not been released since April 2024 and has many open pull requests; this fork merges them and keeps the same API.
 
-PhotoView enables images to become able to zoom and pan with user gestures such as pinch, rotate and drag.
+## Switching from photo_view
 
-It also can show any widget instead of an image, such as Container, Text or a SVG. 
-
-Even though being super simple to use, PhotoView is extremely customizable though its options and the controllers. 
-
-
-## Installation
-
-Add `photo_view` as a dependency in your pubspec.yaml file.
-
-Import Photo View:
-```dart
-import 'package:photo_view/photo_view.dart';
+```yaml
+dependencies:
+  photo_view_ce: ^0.16.0
 ```
+
+```dart
+import 'package:photo_view_ce/photo_view.dart';
+import 'package:photo_view_ce/photo_view_gallery.dart';
+```
+
+## What's new in this fork
+
+- Shows the loading builder again when the `imageProvider` changes, and keeps the old image with `gaplessPlayback: true` (#575 by @saimskywalker)
+- No more `Null check operator used on a null value` in `_ImageWrapperState.build`
+- No image drift while zooming and panning at the same time (#572 by @quaaantumdev)
+- `disableDoubleTap` (#567 by @dyecks)
+- `loadingBuilder` on `PhotoViewGalleryPageOptions` (#568), `strictScale` on the gallery (#554), gap between gallery pages (#574)
+- Lower memory use for GIFs (#564 by @qiangjindong)
 
 ## Docs & API
 
@@ -58,8 +63,8 @@ To show several images and let user change between them, use `PhotoViewGallery`.
 Read more about the gallery [here](https://pub.dartlang.org/documentation/photo_view/latest/photo_view_gallery/PhotoViewGallery-class.html).
 
 ```dart
-import 'package:photo_view/photo_view.dart';
-import 'package:photo_view/photo_view_gallery.dart';
+import 'package:photo_view_ce/photo_view.dart';
+import 'package:photo_view_ce/photo_view_gallery.dart';
 // ...
 
 
@@ -131,3 +136,18 @@ You can support us by becoming a patron on Patreon, any support is much apprecia
 [![Patreon](https://c5.patreon.com/external/logo/become_a_patron_button.png)](https://www.patreon.com/fireslime)
 
 
+
+
+## FAQ
+
+**Is photo_view still maintained?**
+`photo_view` 0.15.0 is from April 2024 and dozens of pull requests are still open. `photo_view_ce` is a maintained fork with the same API and those fixes merged.
+
+**photo_view loading indicator doesn't show when changing images?**
+Fixed in `photo_view_ce`: the loading builder shows when the `imageProvider` changes. Use `gaplessPlayback: true` to keep the previous image until the new one is ready.
+
+**photo_view Null check operator used on a null value?**
+Fixed in `photo_view_ce` (`_ImageWrapperState.build`).
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/photo_view_ce/issues).

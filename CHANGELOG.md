@@ -1,3 +1,17 @@
+## 0.16.0
+
+First release as `photo_view_ce`, a maintained fork of `photo_view` 0.15.0.
+
+- Requires Dart 3.4 / Flutter 3.22.
+- Reset image state when the image provider changes, `gaplessPlayback` keeps the previous image (#575 by @saimskywalker).
+- Fixed null check crash in `_ImageWrapperState.build` when the image size is not known yet.
+- Fixed image drifting during simultaneous zoom and pan (#572 by @quaaantumdev).
+- `disableDoubleTap` and keep external scale before the first gesture (#567 by @dyecks).
+- `loadingBuilder` for `PhotoViewGalleryPageOptions` (#568 by @linchen00).
+- Expose `strictScale` on `PhotoViewGallery` (#554 by @Wes1324).
+- Page gap support for the gallery (#574 by @hvesuk).
+- Lower memory use when displaying GIFs (#564 by @qiangjindong).
+
 <a name="0.15.0"></a>
 # [0.15.0](https://github.com/bluefireteam/photo_view/releases/tag/0.15.0) - 17 Apr 2024
 
