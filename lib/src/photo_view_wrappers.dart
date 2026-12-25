@@ -197,12 +197,17 @@ class _ImageWrapperState extends State<ImageWrapper> {
       return _buildError(context);
     }
 
+    final imageSize = _imageSize;
+    if (imageSize == null) {
+      return _buildLoading(context);
+    }
+
     final scaleBoundaries = ScaleBoundaries(
       widget.minScale ?? 0.0,
       widget.maxScale ?? double.infinity,
       widget.initialScale ?? PhotoViewComputedScale.contained,
       widget.outerSize,
-      _imageSize!,
+      imageSize,
     );
 
     return PhotoViewCore(

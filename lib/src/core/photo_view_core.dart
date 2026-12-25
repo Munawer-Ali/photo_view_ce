@@ -345,6 +345,7 @@ class PhotoViewCoreState extends State<PhotoViewCore>
             final currentScale = scale;
             final computedScale = useImageScale ? 1.0 : currentScale;
 
+            // ignore: deprecated_member_use
             final matrix = Matrix4.identity()
               ..translate(value.position.dx, value.position.dy)
               ..scale(computedScale)
