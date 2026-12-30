@@ -8,7 +8,7 @@ A maintained fork of [photo_view](https://pub.dev/packages/photo_view) by Renan 
 
 ```yaml
 dependencies:
-  photo_view_ce: ^0.16.0
+  photo_view_ce: ^0.17.0
 ```
 
 ```dart

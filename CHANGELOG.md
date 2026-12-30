@@ -1,3 +1,7 @@
+## 0.17.0
+
+* `enableMouseWheelZoom` on `PhotoView` and `PhotoViewGalleryPageOptions`: the mouse wheel zooms around the cursor within `minScale`/`maxScale` (#481).
+
 ## 0.16.1
 
 * Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.
