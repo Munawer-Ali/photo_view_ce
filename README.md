@@ -4,11 +4,13 @@
 
 A maintained fork of [photo_view](https://pub.dev/packages/photo_view) by Renan C. Araújo and the Blue Fire team. A zoomable image/content widget for Flutter: pinch, rotate and drag images or any widget, plus a swipeable gallery. The original has not been released since April 2024 and has many open pull requests; this fork merges them and keeps the same API.
 
+<img src="https://raw.githubusercontent.com/Munawer-Ali/photo_view_ce/main/screenshots/photo_view.png" width="360" alt="PhotoView image viewer" />
+
 ## Switching from photo_view
 
 ```yaml
 dependencies:
-  photo_view_ce: ^0.17.0
+  photo_view_ce: ^0.17.1
 ```
 
 ```dart

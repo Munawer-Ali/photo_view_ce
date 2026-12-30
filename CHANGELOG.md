@@ -1,3 +1,7 @@
+## 0.17.1
+
+* Screenshot on pub.dev and in the README, topics for pub.dev search.
+
 ## 0.17.0
 
 * `enableMouseWheelZoom` on `PhotoView` and `PhotoViewGalleryPageOptions`: the mouse wheel zooms around the cursor within `minScale`/`maxScale` (#481).
