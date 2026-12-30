@@ -381,7 +381,8 @@ class PhotoViewCoreState extends State<PhotoViewCore>
 
             return PhotoViewGestureDetector(
               child: child,
-              onDoubleTap: widget.disableDoubleTap == true ? null : nextScaleState,
+              onDoubleTap:
+                  widget.disableDoubleTap == true ? null : nextScaleState,
               onScaleStart: onScaleStart,
               onScaleUpdate: onScaleUpdate,
               onScaleEnd: onScaleEnd,

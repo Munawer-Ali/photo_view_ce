@@ -1,5 +1,6 @@
 library photo_view;
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'package:photo_view_ce/src/controller/photo_view_controller.dart';

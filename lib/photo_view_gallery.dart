@@ -1,6 +1,5 @@
 library photo_view_gallery;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:photo_view_ce/photo_view.dart'
     show

@@ -1,3 +1,7 @@
+## 0.16.1
+
+* Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.
+
 ## 0.16.0
 
 First release as `photo_view_ce`, a maintained fork of `photo_view` 0.15.0.
