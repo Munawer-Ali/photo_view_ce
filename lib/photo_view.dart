@@ -265,6 +265,7 @@ class PhotoView extends StatefulWidget {
     this.errorBuilder,
     this.enablePanAlways,
     this.strictScale,
+    this.enableMouseWheelZoom,
   })  : child = null,
         childSize = null,
         super(key: key);
@@ -302,6 +303,7 @@ class PhotoView extends StatefulWidget {
     this.disableDoubleTap,
     this.enablePanAlways,
     this.strictScale,
+    this.enableMouseWheelZoom,
   })  : errorBuilder = null,
         imageProvider = null,
         semanticLabel = null,
@@ -422,6 +424,10 @@ class PhotoView extends StatefulWidget {
 
   /// Enable strictScale will restrict user scale gesture to the maxScale and minScale values.
   final bool? strictScale;
+
+  /// Zoom with the mouse wheel, around the cursor. Defaults to false so a
+  /// [PhotoView] inside a scroll view keeps scrolling with the wheel.
+  final bool? enableMouseWheelZoom;
 
   bool get _isCustomChild {
     return child != null;
@@ -545,6 +551,7 @@ class _PhotoViewState extends State<PhotoView>
                 disableDoubleTap: widget.disableDoubleTap,
                 enablePanAlways: widget.enablePanAlways,
                 strictScale: widget.strictScale,
+                enableMouseWheelZoom: widget.enableMouseWheelZoom,
               )
             : ImageWrapper(
                 imageProvider: widget.imageProvider!,
@@ -574,6 +581,7 @@ class _PhotoViewState extends State<PhotoView>
                 errorBuilder: widget.errorBuilder,
                 enablePanAlways: widget.enablePanAlways,
                 strictScale: widget.strictScale,
+                enableMouseWheelZoom: widget.enableMouseWheelZoom,
               );
       },
     );

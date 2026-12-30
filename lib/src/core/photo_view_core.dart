@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:photo_view_ce/photo_view.dart'
     show
@@ -44,6 +47,7 @@ class PhotoViewCore extends StatefulWidget {
     required this.disableDoubleTap,
     required this.enablePanAlways,
     required this.strictScale,
+    required this.enableMouseWheelZoom,
   })  : customChild = null,
         super(key: key);
 
@@ -68,6 +72,7 @@ class PhotoViewCore extends StatefulWidget {
     required this.disableDoubleTap,
     required this.enablePanAlways,
     required this.strictScale,
+    required this.enableMouseWheelZoom,
   })  : imageProvider = null,
         semanticLabel = null,
         gaplessPlayback = false,
@@ -97,6 +102,7 @@ class PhotoViewCore extends StatefulWidget {
   final bool disableDoubleTap;
   final bool enablePanAlways;
   final bool strictScale;
+  final bool enableMouseWheelZoom;
 
   final FilterQuality filterQuality;
 
@@ -190,6 +196,36 @@ class PhotoViewCoreState extends State<PhotoViewCore>
           widget.enableRotation ? _rotationBefore! + details.rotation : null,
       rotationFocusPoint: widget.enableRotation ? details.focalPoint : null,
     );
+  }
+
+  void onPointerSignal(PointerSignalEvent event) {
+    if (event is! PointerScrollEvent || event.scrollDelta.dy == 0) {
+      return;
+    }
+    GestureBinding.instance.pointerSignalResolver.register(event, (resolved) {
+      final scroll = resolved as PointerScrollEvent;
+      final boundaries = widget.scaleBoundaries;
+      final double oldScale = scale;
+      final double newScale =
+          (oldScale * math.exp(-scroll.scrollDelta.dy / 200))
+              .clamp(boundaries.minScale, boundaries.maxScale);
+      if (newScale == oldScale) {
+        return;
+      }
+      _scaleAnimationController.stop();
+      _positionAnimationController.stop();
+      final Offset focal = scroll.localPosition -
+          widget.basePosition.alongSize(boundaries.outerSize);
+      final Offset newPosition =
+          focal - (focal - controller.position) * (newScale / oldScale);
+      updateScaleStateFromNewScale(newScale);
+      updateMultiple(
+        scale: newScale,
+        position: widget.enablePanAlways
+            ? newPosition
+            : clampPosition(position: newPosition, scale: newScale),
+      );
+    });
   }
 
   void onScaleEnd(ScaleEndDetails details) {
@@ -379,7 +415,7 @@ class PhotoViewCoreState extends State<PhotoViewCore>
               return child;
             }
 
-            return PhotoViewGestureDetector(
+            final Widget detector = PhotoViewGestureDetector(
               child: child,
               onDoubleTap:
                   widget.disableDoubleTap == true ? null : nextScaleState,
@@ -394,6 +430,10 @@ class PhotoViewCoreState extends State<PhotoViewCore>
                   ? (details) => widget.onTapDown!(context, details, value)
                   : null,
             );
+            if (!widget.enableMouseWheelZoom) {
+              return detector;
+            }
+            return Listener(onPointerSignal: onPointerSignal, child: detector);
           } else {
             return Container();
           }

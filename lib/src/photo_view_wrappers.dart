@@ -35,6 +35,7 @@ class ImageWrapper extends StatefulWidget {
     required this.errorBuilder,
     required this.enablePanAlways,
     required this.strictScale,
+    required this.enableMouseWheelZoom,
   }) : super(key: key);
 
   final ImageProvider imageProvider;
@@ -64,6 +65,7 @@ class ImageWrapper extends StatefulWidget {
   final bool? disableDoubleTap;
   final bool? enablePanAlways;
   final bool? strictScale;
+  final bool? enableMouseWheelZoom;
 
   @override
   _ImageWrapperState createState() => _ImageWrapperState();
@@ -222,6 +224,7 @@ class _ImageWrapperState extends State<ImageWrapper> {
       scaleStateController: widget.scaleStateController,
       scaleStateCycle: widget.scaleStateCycle ?? defaultScaleStateCycle,
       strictScale: widget.strictScale ?? false,
+      enableMouseWheelZoom: widget.enableMouseWheelZoom ?? false,
       scaleBoundaries: scaleBoundaries,
       onTapUp: widget.onTapUp,
       onTapDown: widget.onTapDown,
@@ -284,6 +287,7 @@ class CustomChildWrapper extends StatelessWidget {
     required this.disableDoubleTap,
     required this.enablePanAlways,
     required this.strictScale,
+    required this.enableMouseWheelZoom,
   }) : super(key: key);
 
   final Widget? child;
@@ -313,6 +317,7 @@ class CustomChildWrapper extends StatelessWidget {
   final bool? disableDoubleTap;
   final bool? enablePanAlways;
   final bool? strictScale;
+  final bool? enableMouseWheelZoom;
 
   @override
   Widget build(BuildContext context) {
@@ -335,6 +340,7 @@ class CustomChildWrapper extends StatelessWidget {
       basePosition: basePosition ?? Alignment.center,
       scaleBoundaries: scaleBoundaries,
       strictScale: strictScale ?? false,
+      enableMouseWheelZoom: enableMouseWheelZoom ?? false,
       onTapUp: onTapUp,
       onTapDown: onTapDown,
       onScaleEnd: onScaleEnd,

@@ -271,6 +271,7 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             minScale: pageOption.minScale,
             maxScale: pageOption.maxScale,
             strictScale: pageOption.strictScale,
+            enableMouseWheelZoom: pageOption.enableMouseWheelZoom,
             scaleStateCycle: pageOption.scaleStateCycle,
             onTapUp: pageOption.onTapUp,
             onTapDown: pageOption.onTapDown,
@@ -299,6 +300,7 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             minScale: pageOption.minScale,
             maxScale: pageOption.maxScale,
             strictScale: pageOption.strictScale,
+            enableMouseWheelZoom: pageOption.enableMouseWheelZoom,
             scaleStateCycle: pageOption.scaleStateCycle,
             onTapUp: pageOption.onTapUp,
             onTapDown: pageOption.onTapDown,
@@ -358,6 +360,7 @@ class PhotoViewGalleryPageOptions {
     this.minScale,
     this.maxScale,
     this.strictScale,
+    this.enableMouseWheelZoom,
     this.initialScale,
     this.controller,
     this.scaleStateController,
@@ -384,6 +387,7 @@ class PhotoViewGalleryPageOptions {
     this.minScale,
     this.maxScale,
     this.strictScale,
+    this.enableMouseWheelZoom,
     this.initialScale,
     this.controller,
     this.scaleStateController,
@@ -464,4 +468,7 @@ class PhotoViewGalleryPageOptions {
 
   /// Mirror to [PhotoView.strictScale]
   final bool? strictScale;
+
+  /// Mirror to [PhotoView.enableMouseWheelZoom]
+  final bool? enableMouseWheelZoom;
 }
