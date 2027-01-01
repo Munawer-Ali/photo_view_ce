@@ -1,3 +1,8 @@
+## 0.18.0
+
+* `zoomToDoubleTapPosition`: double-tap zooms toward the tapped point (#425). Also on `PhotoViewGalleryPageOptions`.
+* Analysis fixes (types, braces).
+
 ## 0.17.1
 
 * Screenshot on pub.dev and in the README, topics for pub.dev search.

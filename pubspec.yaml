@@ -1,7 +1,7 @@
 name: photo_view_ce
 description: >-
   Maintained fork of photo_view. Zoomable image and widget viewer for Flutter with pinch zoom, pan, rotation, hero animations and galleries.
-version: 0.17.1
+version: 0.18.0
 repository: https://github.com/Munawer-Ali/photo_view_ce
 issue_tracker: https://github.com/Munawer-Ali/photo_view_ce/issues
 topics:
