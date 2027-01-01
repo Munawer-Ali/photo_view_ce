@@ -266,6 +266,7 @@ class PhotoView extends StatefulWidget {
     this.enablePanAlways,
     this.strictScale,
     this.enableMouseWheelZoom,
+    this.zoomToDoubleTapPosition,
   })  : child = null,
         childSize = null,
         super(key: key);
@@ -304,6 +305,7 @@ class PhotoView extends StatefulWidget {
     this.enablePanAlways,
     this.strictScale,
     this.enableMouseWheelZoom,
+    this.zoomToDoubleTapPosition,
   })  : errorBuilder = null,
         imageProvider = null,
         semanticLabel = null,
@@ -429,6 +431,11 @@ class PhotoView extends StatefulWidget {
   /// [PhotoView] inside a scroll view keeps scrolling with the wheel.
   final bool? enableMouseWheelZoom;
 
+  /// Double-tap zooms in toward the tapped point instead of the center, so
+  /// the spot under the finger stays in place. Zooming out still centers.
+  /// Defaults to false.
+  final bool? zoomToDoubleTapPosition;
+
   bool get _isCustomChild {
     return child != null;
   }
@@ -552,6 +559,7 @@ class _PhotoViewState extends State<PhotoView>
                 enablePanAlways: widget.enablePanAlways,
                 strictScale: widget.strictScale,
                 enableMouseWheelZoom: widget.enableMouseWheelZoom,
+                zoomToDoubleTapPosition: widget.zoomToDoubleTapPosition,
               )
             : ImageWrapper(
                 imageProvider: widget.imageProvider!,
@@ -582,6 +590,7 @@ class _PhotoViewState extends State<PhotoView>
                 enablePanAlways: widget.enablePanAlways,
                 strictScale: widget.strictScale,
                 enableMouseWheelZoom: widget.enableMouseWheelZoom,
+                zoomToDoubleTapPosition: widget.zoomToDoubleTapPosition,
               );
       },
     );

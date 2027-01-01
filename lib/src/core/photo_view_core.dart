@@ -48,6 +48,7 @@ class PhotoViewCore extends StatefulWidget {
     required this.enablePanAlways,
     required this.strictScale,
     required this.enableMouseWheelZoom,
+    required this.zoomToDoubleTapPosition,
   })  : customChild = null,
         super(key: key);
 
@@ -73,6 +74,7 @@ class PhotoViewCore extends StatefulWidget {
     required this.enablePanAlways,
     required this.strictScale,
     required this.enableMouseWheelZoom,
+    required this.zoomToDoubleTapPosition,
   })  : imageProvider = null,
         semanticLabel = null,
         gaplessPlayback = false,
@@ -103,6 +105,7 @@ class PhotoViewCore extends StatefulWidget {
   final bool enablePanAlways;
   final bool strictScale;
   final bool enableMouseWheelZoom;
+  final bool zoomToDoubleTapPosition;
 
   final FilterQuality filterQuality;
 
@@ -333,9 +336,29 @@ class PhotoViewCoreState extends State<PhotoViewCore>
       ..addListener(handlePositionAnimate);
   }
 
+  Offset? _doubleTapPosition;
+
+  void onDoubleTapDown(TapDownDetails details) {
+    _doubleTapPosition = details.localPosition;
+  }
+
   void animateOnScaleStateUpdate(double prevScale, double nextScale) {
+    final Offset? tap = _doubleTapPosition;
+    _doubleTapPosition = null;
+    Offset target = Offset.zero;
+    if (widget.zoomToDoubleTapPosition &&
+        tap != null &&
+        nextScale > prevScale) {
+      final Offset focal =
+          tap - widget.basePosition.alongSize(widget.scaleBoundaries.outerSize);
+      target = clampPosition(
+        position:
+            focal - (focal - controller.position) * (nextScale / prevScale),
+        scale: nextScale,
+      );
+    }
     animateScale(prevScale, nextScale);
-    animatePosition(controller.position, Offset.zero);
+    animatePosition(controller.position, target);
     animateRotation(controller.rotation, 0.0);
   }
 
@@ -419,6 +442,10 @@ class PhotoViewCoreState extends State<PhotoViewCore>
               child: child,
               onDoubleTap:
                   widget.disableDoubleTap == true ? null : nextScaleState,
+              onDoubleTapDown: widget.disableDoubleTap == true ||
+                      !widget.zoomToDoubleTapPosition
+                  ? null
+                  : onDoubleTapDown,
               onScaleStart: onScaleStart,
               onScaleUpdate: onScaleUpdate,
               onScaleEnd: onScaleEnd,

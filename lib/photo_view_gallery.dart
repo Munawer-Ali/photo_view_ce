@@ -272,6 +272,7 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             maxScale: pageOption.maxScale,
             strictScale: pageOption.strictScale,
             enableMouseWheelZoom: pageOption.enableMouseWheelZoom,
+            zoomToDoubleTapPosition: pageOption.zoomToDoubleTapPosition,
             scaleStateCycle: pageOption.scaleStateCycle,
             onTapUp: pageOption.onTapUp,
             onTapDown: pageOption.onTapDown,
@@ -301,6 +302,7 @@ class _PhotoViewGalleryState extends State<PhotoViewGallery> {
             maxScale: pageOption.maxScale,
             strictScale: pageOption.strictScale,
             enableMouseWheelZoom: pageOption.enableMouseWheelZoom,
+            zoomToDoubleTapPosition: pageOption.zoomToDoubleTapPosition,
             scaleStateCycle: pageOption.scaleStateCycle,
             onTapUp: pageOption.onTapUp,
             onTapDown: pageOption.onTapDown,
@@ -361,6 +363,7 @@ class PhotoViewGalleryPageOptions {
     this.maxScale,
     this.strictScale,
     this.enableMouseWheelZoom,
+    this.zoomToDoubleTapPosition,
     this.initialScale,
     this.controller,
     this.scaleStateController,
@@ -388,6 +391,7 @@ class PhotoViewGalleryPageOptions {
     this.maxScale,
     this.strictScale,
     this.enableMouseWheelZoom,
+    this.zoomToDoubleTapPosition,
     this.initialScale,
     this.controller,
     this.scaleStateController,
@@ -471,4 +475,7 @@ class PhotoViewGalleryPageOptions {
 
   /// Mirror to [PhotoView.enableMouseWheelZoom]
   final bool? enableMouseWheelZoom;
+
+  /// Mirror to [PhotoView.zoomToDoubleTapPosition]
+  final bool? zoomToDoubleTapPosition;
 }

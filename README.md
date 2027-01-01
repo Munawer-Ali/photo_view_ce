@@ -20,6 +20,7 @@ import 'package:photo_view_ce/photo_view_gallery.dart';
 
 ## What's new in this fork
 
+- Double-tap zooms toward the tapped spot with `zoomToDoubleTapPosition: true`, like most photo apps (#425). Also on `PhotoViewGalleryPageOptions`.
 - Mouse wheel zoom on web and desktop: `enableMouseWheelZoom: true` zooms around the cursor, within `minScale`/`maxScale` (#481). Also on `PhotoViewGalleryPageOptions`.
 - Shows the loading builder again when the `imageProvider` changes, and keeps the old image with `gaplessPlayback: true` (#575 by @saimskywalker)
 - No more `Null check operator used on a null value` in `_ImageWrapperState.build`
